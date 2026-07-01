@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Prediction History Dashboard</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+
+        body{
+            font-family:Arial,sans-serif;
+            background:#eef7ee;
+            margin:0;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            color:#2e7d32;
+        }
+
+        .cards{
+            display:flex;
+            gap:20px;
+            margin:30px 0;
+        }
+
+        .card{
+            flex:1;
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .card h2{
+            color:#2e7d32;
+            font-size:35px;
+            margin:0;
+        }
+
+        .card p{
+            color:#555;
+        }
+
+        .chart-box{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            box-shadow:0 3px 10px rgba(0,0,0,0.1);
+            margin-top:20px;
+        }
+
+        .back-btn{
+            display:inline-block;
+            margin-top:20px;
+            padding:12px 20px;
+            background:#2e7d32;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        .back-btn:hover{
+            background:#1b5e20;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <h1>📈 Prediction History Dashboard</h1>
+
+    <div class="cards">
+
+        <div class="card">
+            <h2>{{ total_predictions }}</h2>
+            <p>📊 Total Predictions</p>
+        </div>
+
+        <div class="card">
+            <h2>{{ most_crop }}</h2>
+            <p>🌾 Most Recommended Crop</p>
+        </div>
+
+        <div class="card">
+    <h2>{{ history[-1].N if history else 0 }}</h2>
+    <p>🧪 Latest Nitrogen Value</p>
+</div>
+    </div>
+
+    <div class="chart-box">
+
+        <h2>Soil Nutrient History</h2>
+
+        <canvas id="historyChart"></canvas>
+
+    </div>
+
+    <br>
+
+    <a href="/dashboard" class="back-btn">
+        ⬅ Back to Dashboard
+    </a>
+
+<script>
+
+const labels = [
+{% for item in history %}
+"{{ item.crop }}",
+{% endfor %}
+];
+
+const nitrogen = [
+{% for item in history %}
+{{ item.N }},
+{% endfor %}
+];
+
+const phosphorus = [
+{% for item in history %}
+{{ item.P }},
+{% endfor %}
+];
+
+const potassium = [
+{% for item in history %}
+{{ item.K }},
+{% endfor %}
+];
+
+new Chart(document.getElementById("historyChart"), {
+
+    type: "bar",
+
+    data: {
+
+        labels: labels,
+
+        datasets: [
+
+        {
+            label: "Nitrogen",
+            data: nitrogen
+        },
+
+        {
+            label: "Phosphorus",
+            data: phosphorus
+        },
+
+        {
+            label: "Potassium",
+            data: potassium
+        }
+
+        ]
+
+    },
+
+    options: {
+
+        responsive:true,
+
+        plugins:{
+            title:{
+                display:true,
+                text:"NPK Values for Crop Predictions"
+            }
+        }
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>

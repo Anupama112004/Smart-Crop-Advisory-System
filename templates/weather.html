@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weather Forecast</title>
+
+    <style>
+        body{
+            font-family: Arial, sans-serif;
+            background:#eef7ee;
+            margin:0;
+            padding:0;
+        }
+
+        .container{
+            width:80%;
+            margin:50px auto;
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            box-shadow:0 0 15px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        h1{
+            color:#2e7d32;
+        }
+
+        input{
+            width:70%;
+            padding:12px;
+            border:1px solid #ccc;
+            border-radius:5px;
+            margin-top:15px;
+        }
+
+        button{
+            padding:12px 20px;
+            background:#2e7d32;
+            color:white;
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+            margin-top:15px;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#1b5e20;
+        }
+
+        .weather-cards{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            flex-wrap:wrap;
+            margin-top:20px;
+        }
+
+        .weather-box{
+            width:220px;
+            padding:20px;
+            border-radius:15px;
+            color:white;
+            box-shadow:0px 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .temp{
+            background:#4CAF50;
+        }
+
+        .humidity{
+            background:#2196F3;
+        }
+
+        .condition{
+            background:#FF9800;
+        }
+
+        .weather-box h2{
+            margin:10px 0;
+        }
+
+        a{
+            text-decoration:none;
+            color:#2e7d32;
+            font-weight:bold;
+            font-size:18px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <h1>🌦 Weather Forecast</h1>
+
+        <p>Enter your city or village name</p>
+
+        <form action="/get_weather" method="POST">
+
+            <input
+                type="text"
+                name="city"
+                placeholder="Enter City Name"
+                required
+            >
+
+            <br><br>
+
+            <button type="submit">
+                Check Weather
+            </button>
+
+        </form>
+
+        {% if city %}
+
+        <h2>📍 {{ city }}</h2>
+
+        <div class="weather-cards">
+
+            <div class="weather-box temp">
+                <h3>🌡 Temperature</h3>
+                <h2>{{ temperature }} °C</h2>
+            </div>
+
+            <div class="weather-box humidity">
+                <h3>💧 Humidity</h3>
+                <h2>{{ humidity }}%</h2>
+            </div>
+
+            <div class="weather-box condition">
+                <h3>☁ Condition</h3>
+                <h2>{{ description }}</h2>
+            </div>
+
+        </div>
+
+        {% endif %}
+
+        {% if error %}
+            <h3 style="color:red;">{{ error }}</h3>
+        {% endif %}
+
+        <br><br>
+
+        <a href="/dashboard">
+            ⬅ Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>
